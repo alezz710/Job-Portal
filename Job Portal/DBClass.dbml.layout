@@ -1,0 +1,64 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 9.5" name="DBClass">
+  <DataContextMoniker Name="/DBClassDataContext" />
+  <nestedChildShapes>
+    <classShape Id="1f3fd634-4f66-4bd9-9c95-de424b759128" absoluteBounds="4.125, 1.25, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/DBClassDataContext/Admin" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9cceee67-1469-4763-8205-040805c9d07d" absoluteBounds="4.1400000000000006, 1.71, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="404636e4-4326-462d-b269-9611e3abfe10" absoluteBounds="8.625, 4.5, 2, 2.5401025390625">
+      <DataClassMoniker Name="/DBClassDataContext/Agent" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e51b4032-a359-4b22-aecb-eafe7086d594" absoluteBounds="8.64, 4.96, 1.9700000000000002, 1.9801025390625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="55db1c50-c8a9-4b3b-9728-c47e24e23717" absoluteBounds="4.25, 6.375, 2, 2.9247054036458331">
+      <DataClassMoniker Name="/DBClassDataContext/Vacancy" />
+      <nestedChildShapes>
+        <elementListCompartment Id="180c5889-d0aa-4d4d-86fa-4e695777b8bd" absoluteBounds="4.2650000000000006, 6.835, 1.9700000000000002, 2.364705403645833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(8.625 : 6.70755126953125); (6.25 : 6.70755126953125)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DBClassDataContext/Agent/Agent_Vacancy" />
+      <nodes>
+        <classShapeMoniker Id="404636e4-4326-462d-b269-9611e3abfe10" />
+        <classShapeMoniker Id="55db1c50-c8a9-4b3b-9728-c47e24e23717" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="13c5a7c2-3681-46ec-81e3-b47cbb3f369c" absoluteBounds="4.125, 3.75, 2, 1.7708968098958331">
+      <DataClassMoniker Name="/DBClassDataContext/AppliedVacancy" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ac5508b3-d758-4990-af3d-c5b7d9b8f679" absoluteBounds="4.14, 4.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(8.625 : 5.01044840494792); (6.125 : 5.01044840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DBClassDataContext/Agent/Agent_AppliedVacancy" />
+      <nodes>
+        <classShapeMoniker Id="404636e4-4326-462d-b269-9611e3abfe10" />
+        <classShapeMoniker Id="13c5a7c2-3681-46ec-81e3-b47cbb3f369c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.1875 : 6.375); (5.1875 : 5.52089680989583)]" fixedFrom="NotFixed" fixedTo="NotFixed">
+      <AssociationMoniker Name="/DBClassDataContext/Vacancy/Vacancy_AppliedVacancy" />
+      <nodes>
+        <classShapeMoniker Id="55db1c50-c8a9-4b3b-9728-c47e24e23717" />
+        <classShapeMoniker Id="13c5a7c2-3681-46ec-81e3-b47cbb3f369c" />
+      </nodes>
+    </associationConnector>
+    <classShape Id="21290438-2830-4950-ae9c-404e635560a5" absoluteBounds="0.875, 1.625, 2, 3.1170068359375">
+      <DataClassMoniker Name="/DBClassDataContext/Applicant" />
+      <nestedChildShapes>
+        <elementListCompartment Id="6ee5ef1c-cece-483d-81a4-786ab5b4bc61" absoluteBounds="0.88999999999999968, 2.085, 1.9700000000000002, 2.5570068359375" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(2.875 : 4.24600341796875); (4.125 : 4.24600341796875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/DBClassDataContext/Applicant/Applicant_AppliedVacancy" />
+      <nodes>
+        <classShapeMoniker Id="21290438-2830-4950-ae9c-404e635560a5" />
+        <classShapeMoniker Id="13c5a7c2-3681-46ec-81e3-b47cbb3f369c" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

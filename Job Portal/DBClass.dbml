@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="JobPortal" Class="DBClassDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\JobPortal.mdf;Integrated Security=True" SettingsObjectName="Job_Portal.Properties.Settings" SettingsPropertyName="JobPortalConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.Admin" Member="Admins">
+    <Type Name="Admin">
+      <Column Name="admin_Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="name" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="password" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="email" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="phone" Type="System.String" DbType="NVarChar(10) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Agent" Member="Agents">
+    <Type Name="Agent">
+      <Column Name="agent_Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="name" Type="System.String" DbType="NVarChar(80)" CanBeNull="true" />
+      <Column Name="email" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="password" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="phoneNumber" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="address" Type="System.String" DbType="NVarChar(70)" CanBeNull="true" />
+      <Column Name="website" Type="System.String" DbType="NVarChar(250)" CanBeNull="true" />
+      <Column Name="agent_status" Type="System.Char" DbType="Char(1)" CanBeNull="true" />
+      <Column Name="pic" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Association Name="Agent_Vacancy" Member="Vacancies" ThisKey="agent_Id" OtherKey="agent_Id" Type="Vacancy" />
+      <Association Name="Agent_AppliedVacancy" Member="AppliedVacancies" ThisKey="agent_Id" OtherKey="agent_Id" Type="AppliedVacancy" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Vacancy" Member="Vacancies">
+    <Type Name="Vacancy">
+      <Column Name="vacancy_Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="job_title" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="education" Type="System.String" DbType="NVarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="requirements" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="description" Type="System.String" DbType="NVarChar(300) NOT NULL" CanBeNull="false" />
+      <Column Name="experience" Type="System.Byte" DbType="TinyInt" CanBeNull="true" />
+      <Column Name="publish_date" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="lastdate_apply" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="job_period" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="salary" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="agent_Id" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="Vacancy_AppliedVacancy" Member="AppliedVacancies" ThisKey="vacancy_Id" OtherKey="vacancy_Id" Type="AppliedVacancy" />
+      <Association Name="Agent_Vacancy" Member="Agent" ThisKey="agent_Id" OtherKey="agent_Id" Type="Agent" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.AppliedVacancies" Member="AppliedVacancies">
+    <Type Name="AppliedVacancy">
+      <Column Name="applied_Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="agent_Id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="applicant_Id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="applied_date" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="vacancy_Id" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Association Name="Agent_AppliedVacancy" Member="Agent" ThisKey="agent_Id" OtherKey="agent_Id" Type="Agent" IsForeignKey="true" />
+      <Association Name="Vacancy_AppliedVacancy" Member="Vacancy" ThisKey="vacancy_Id" OtherKey="vacancy_Id" Type="Vacancy" IsForeignKey="true" />
+      <Association Name="Applicant_AppliedVacancy" Member="Applicant" ThisKey="applicant_Id" OtherKey="applicant_Id" Type="Applicant" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.Applicant" Member="Applicants">
+    <Type Name="Applicant">
+      <Column Name="applicant_Id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="name" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="email" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="password" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="phoneNumber" Type="System.String" DbType="NVarChar(15) NOT NULL" CanBeNull="false" />
+      <Column Name="address" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="gender" Type="System.String" DbType="NVarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="dob" Type="System.DateTime" DbType="Date NOT NULL" CanBeNull="false" />
+      <Column Name="applicant_status" Type="System.Char" DbType="Char(1) NOT NULL" CanBeNull="false" />
+      <Column Name="pic" Type="System.String" DbType="NVarChar(150)" CanBeNull="true" />
+      <Column Name="comment" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="cv" Type="System.String" DbType="NVarChar(MAX) NOT NULL" CanBeNull="false" />
+      <Association Name="Applicant_AppliedVacancy" Member="AppliedVacancies" ThisKey="applicant_Id" OtherKey="applicant_Id" Type="AppliedVacancy" />
+    </Type>
+  </Table>
+</Database>
